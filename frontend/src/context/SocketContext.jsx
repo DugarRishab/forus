@@ -22,7 +22,8 @@ export function SocketProvider({ children }) {
     }
 
     // Connect to socket
-    const newSocket = io(window.location.origin, {
+    const socketUrl = import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_URL?.replace('/api/v1', '') || window.location.origin;
+    const newSocket = io(socketUrl, {
       withCredentials: true,
       transports: ['websocket', 'polling'],
       reconnectionAttempts: 5,
