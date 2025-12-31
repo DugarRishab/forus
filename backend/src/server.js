@@ -32,6 +32,9 @@ import statsRoutes from './routes/stats.js';
 const app = express();
 const httpServer = createServer(app);
 
+// Trust proxy for express-rate-limit behind Nginx
+app.set('trust proxy', 1);
+
 // Socket.io setup with CORS
 const io = new Server(httpServer, {
   cors: {
