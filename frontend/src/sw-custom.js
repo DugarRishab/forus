@@ -88,3 +88,10 @@ self.addEventListener('activate', (event) => {
   console.log('Service Worker activating');
   event.waitUntil(clients.claim());
 });
+
+// Fetch event (Required for PWA installability)
+self.addEventListener('fetch', (event) => {
+  // We can add custom caching logic here if needed
+  // For now, we let workbox handle precached assets
+  // and just provide the listener to satisfy Chrome's requirements
+});

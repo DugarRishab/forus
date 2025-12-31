@@ -10,7 +10,7 @@ export default function FAB() {
   const actions = [
     { icon: Mail, label: 'Letter', color: 'bg-[#ff4d6d]', onClick: () => navigate('/letters') },
     { icon: Calendar, label: 'Event', color: 'bg-[#4cc9f0]', onClick: () => navigate('/calendar') },
-    { icon: Image, label: 'Photo', color: 'bg-[#7209b7]', onClick: () => navigate('/gallery') },
+    { icon: Image, label: 'Photo', color: 'bg-[#7209b7]', onClick: () => navigate('/memories') },
     { icon: Heart, label: 'Story', color: 'bg-[#f72585]', onClick: () => navigate('/stories') },
   ];
 

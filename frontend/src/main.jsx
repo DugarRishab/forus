@@ -6,6 +6,19 @@ import { AuthProvider } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
 import App from './App';
 import './styles/index.css';
+import { registerSW } from 'virtual:pwa-register';
+
+// Register service worker
+registerSW({
+  onNeedRefresh() {
+    if (confirm('New content available. Reload?')) {
+      window.location.reload();
+    }
+  },
+  onOfflineReady() {
+    console.log('App ready to work offline');
+  },
+});
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -16,9 +16,12 @@ export default function Dashboard() {
   const { data: events = [] } = useQuery({
     queryKey: ['upcoming-events'],
     queryFn: async () => {
+      const now = new Date();
+      const twoWeeksFromNow = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
       const res = await eventsApi.getAll({
-        start: new Date().toISOString(),
-        limit: 3
+        start: now.toISOString(),
+        end: twoWeeksFromNow.toISOString(),
+        limit: 5
       });
       return res.data || [];
     }
@@ -182,7 +185,7 @@ export default function Dashboard() {
       <section>
         <div className="flex justify-between items-center mb-4 px-1">
           <h2 className="text-xl font-bold">Memories</h2>
-          <Link to="/gallery" className="text-primary text-sm font-medium flex items-center hover:underline">
+          <Link to="/memories" className="text-primary text-sm font-medium flex items-center hover:underline">
             View All <ChevronRight size={16} />
           </Link>
         </div>

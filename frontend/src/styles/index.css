@@ -28,7 +28,8 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-semibold leading-tight text-text;
+    @apply font-display font-semibold leading-relaxed text-text;
+    padding-top: 0.2em;
   }
 
   h1 { @apply text-3xl; }

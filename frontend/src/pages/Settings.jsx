@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { User, Bell, Moon, Sun, LogOut, Heart, Flame } from 'lucide-react';
+import { User, Bell, Moon, Sun, LogOut, Heart, Flame, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { statsApi } from '../api/client';
 
@@ -115,6 +115,13 @@ export default function Settings() {
           label="Dark Mode"
           onClick={toggleTheme}
           value={theme === 'dark' ? 'On' : 'Off'}
+        />
+
+        <SettingRow
+          icon={<Lock size={20} />}
+          label="App PIN"
+          onClick={() => alert('App PIN setup coming soon!')}
+          value="Set"
         />
         
         <SettingRow

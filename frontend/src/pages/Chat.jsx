@@ -174,7 +174,7 @@ export default function Chat() {
   return (
     <div className="flex flex-col h-[calc(100vh-10rem)] bg-bg relative overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-bg-card/80 backdrop-blur-md border-b border-border-light z-10">
+      <div className="flex items-center justify-between px-4 h-16 bg-bg-card/80 backdrop-blur-xl border-b border-border-light z-10 shrink-0 shadow-sm">
         <div className="flex items-center gap-3">
           <div className="relative">
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary p-0.5">
@@ -198,11 +198,17 @@ export default function Chat() {
           </div>
         </div>
         <div className="flex items-center gap-1">
-          <button className="w-9 h-9 rounded-full flex items-center justify-center text-text-muted hover:bg-bg-elevated transition-colors">
-            <Video size={18} />
+          <button 
+            onClick={() => alert('Video calling coming soon!')}
+            className="w-10 h-10 rounded-full flex items-center justify-center text-text-muted hover:bg-bg-elevated transition-colors"
+          >
+            <Video size={20} />
           </button>
-          <button className="w-9 h-9 rounded-full flex items-center justify-center text-text-muted hover:bg-bg-elevated transition-colors">
-            <Phone size={18} />
+          <button 
+            onClick={() => alert('Voice calling coming soon!')}
+            className="w-10 h-10 rounded-full flex items-center justify-center text-text-muted hover:bg-bg-elevated transition-colors"
+          >
+            <Phone size={20} />
           </button>
         </div>
       </div>

@@ -4,14 +4,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Image, Plus, X, Upload, CheckCircle, AlertCircle } from 'lucide-react';
 import { uploadsApi } from '../api/client';
 
-export default function Gallery() {
+export default function Memories() {
   const queryClient = useQueryClient();
   const fileInputRef = useRef(null);
   const [selectedImage, setSelectedImage] = useState(null);
   const [feedback, setFeedback] = useState(null);
 
   const { data: photos = [], isLoading } = useQuery({
-    queryKey: ['gallery'],
+    queryKey: ['memories'],
     queryFn: async () => {
       const res = await uploadsApi.getAll({ type: 'image' });
       return res.data?.data || [];
@@ -22,7 +22,7 @@ export default function Gallery() {
     mutationFn: async (file) => {
       const formData = new FormData();
       formData.append('file', file);
-      formData.append('folder', 'gallery');
+      formData.append('folder', 'memories');
       const res = await uploadsApi.upload(formData);
       if (!res.data?.success || !res.data?.data?.length) {
         throw new Error(res.data?.error || 'Upload failed');
@@ -30,7 +30,7 @@ export default function Gallery() {
       return res.data.data[0];
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['gallery'] });
+      queryClient.invalidateQueries({ queryKey: ['memories'] });
       setFeedback({ type: 'success', text: 'Photo uploaded!' });
       setTimeout(() => setFeedback(null), 3000);
     },
@@ -50,7 +50,7 @@ export default function Gallery() {
   return (
     <div className="page-content animate-fade-in pb-24">
       <div className="flex justify-between items-center mb-lg">
-        <h1 style={{ fontFamily: 'var(--font-display)' }}>📸 Gallery</h1>
+        <h1 style={{ fontFamily: 'var(--font-display)' }}>📸 Memories</h1>
         <button 
           className="btn btn-primary"
           onClick={() => fileInputRef.current?.click()}
